@@ -1,112 +1,78 @@
-# TankTrouble Maze Import/Export
+# TankTrouble Maps — Local Room & Maze Manager
 
-Export, import, share codes, download PNG previews, generate & mirror mazes, organize smart auto-groups, and auto-rotate played maps in **TankTrouble Maze Creator** — built in TankTrouble's native beveled UI style with **Light** and **Dark** themes.
+[![Version](https://img.shields.io/badge/version-3.1.0-blue)](https://github.com/L-Shy-P/TankTrouble-Maps)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](./LICENSE)
 
-* **Version:** `2.1.0`
-* **Languages:** English (`EN`) • 中文 (`ZH`) • Tiếng Việt (`VI`) • Русский (`RU`)
-* **Author:** [Invincible](https://github.com/invincibletanktrouble/TankTroubleMazeImportExport)
+为 **TankTrouble** 带来**原版会员级本地开房配置**、**多只虚拟 Laika AI（最多 8 辆坦克，支持局内即时增删）**、**经典生存 / 死亡竞赛模式**、**全年主题地图**、**12 种语言实时翻译（含在线与本地配置页）**以及**无限本地自定义地图库（支持仅本地禁用/启用开关）**。
 
----
+Fork 自并致谢 [TankTroubleMazeImportExport](https://github.com/invincibletanktrouble/TankTroubleMazeImportExport)（by Invincible）。
 
-## Screenshots
-
-<p align="center">
-  <img width="760" alt="My Library & Auto-Rotate" src="https://github.com/user-attachments/assets/0cc5a5f8-6cd4-46d4-8e49-bd16aea53ac6" />
-  <img width="760" " alt="Screenshot 2026-12-23 at 9 07 11 PM" src="https://github.com/user-attachments/assets/7d539910-3289-4f7b-8927-c91e30f2915a" />
-
-</p>
-<p align="center">
-  <img width="48%" alt="Map Groups" src="https://github.com/user-attachments/assets/2dd8e6a4-659b-4d98-a198-07e23b13010f" />
-  <img width="48%" alt="Main Interface" src="https://github.com/user-attachments/assets/b739d0a4-096c-471b-bd48-4e2eb0fd06ab" />
-<img width="1710" height="1069" alt="Screenshot 2026-12-23 at 9 09 10 PM" src="https://github.com/user-attachments/assets/87bbbaba-0b9d-401a-966b-70931f9a5882" />
-
-</p>
-
-## Features (v2.1.0)
-
-### Export & Import
-
-* **Share Codes (`TTMAZE1:...`), `.JSON` & `PNG`:** Copy compact share codes, download `.json` files, or export themed high-resolution **PNG** preview cards (with maze name, dimensions, tank count, and crate count).
-* **Bulk Import & Drag-and-Drop:** Drag and drop single or multiple `.json` / `.txt` files, library backup packs, JSON arrays, or paste multi-line `TTMAZE1:...` codes to batch-import straight into **My Library** or a brand-new **Map Group**.
-* **Live Import Preview:** Preview rendered maps, dimensions, tank counts, and crate counts before importing.
-* **Flexible Import Targets:** Add into a free slot, replace an existing slot, or choose **Save to My Library Only**.
-* **Instant Live Refresh:** Updates Maze Creator in place while the overlay is open.
-
-### In-Game Mazes
-
-* View all currently saved in-game mazes with live thumbnails, dimensions, tank/crate counts, and account slot usage (`n / max`).
-* One-click **Backup All**, **Save as Group**, and **Clear All** (automatically backs up current maps to your library before clearing).
-* Per-map actions: **Copy Code**, **Download .JSON**, **PNG**, and **Save to Library**.
-
-### Unlimited Local Library (`My Library`)
-
-* **Create, Randomize & Edit Without Using Slots:** Use **`+ New Maze`** to build from scratch, **`🎲 Random Maze`** to generate a playable random maze in 1 click, or **`Edit`** on any library card to modify it in TankTrouble's native editor without touching in-game slots.
-* **Favorites (`★`):** Star your best mazes to pin them to the top of the library and filter by **`★ Favorites`**.
-* **1-Click Duplicate & Color Swap:** **`Duplicate`** clones any map as a template; **`Colors`** opens a live color swapper using TankTrouble's 20 official spray-can colors (Floor/Wall picks, **Shuffle Colors**, **Random Solid**, **Swap F ↔ W**, **Reset**).
-* **Target Slot Chips:** Quickly pick **`+ New Slot`**, **`#1`**, **`#2`**, etc. When all slots are full, the target automatically steps backwards after each load.
-* **Search, Sort & Filter:** Instant live search, sort by **Newest First** or **Name A–Z**, and filter by **Favorites** or any **Map Group**.
-* **Manage & Back Up:** Load maps with session status (`Loaded ✓`), **Copy Code**, **`.JSON`**, **`PNG`**, **Rename**, **Delete**, plus full Library & Groups backup (**Export All** / **Restore File**).
-* **Custom TankTrouble Dialogs:** Rename, color swap, delete, clear, and restore actions use custom themed dialogs instead of native browser popups.
-
-### Native Editor Tools
-
-When TankTrouble's native editor is open, a single ultra-compact top bar replaces the main toolbar so the maze stays unobstructed:
-
-* **`🎲 Random`:** Generates a fresh, 100%-connected playable maze (`6×5` to `12×8`) with spaced tank & crate spawns and official palettes.
-* **`⇆ Mirror L→R` / `⇅ Mirror T→B`:** Smart symmetry — doubles and mirrors your drawn section (opening the center seam) whenever it fits inside TankTrouble's `16×10` limit, or mirrors in-place for larger grids.
-* **`⟳ Rotate 90°`:** Rotates tiles, walls, wall colors, and spawns clockwise with `16×10` bounds protection.
-* **`Colors`:** Live color swapper with exact `(cols + 1) × (rows + 1)` border color support.
-
-### Map Groups (`Map Groups`)
-
-* Create unlimited presets (such as `2P Maps`, `8P Maps`, or an empty 0-map group to clear all in-game slots in one click).
-* **`⚡ Auto Groups`:** 1-click button that creates and auto-syncs 5 smart `AUTO` groups (**`★ Favorites`**, **`2P Maps`**, **`4P Maps`**, **`6P Maps`**, **`8P Maps`**) whenever your library changes — while respecting any auto-group you delete.
-* **Save Current In-Game** turns your active slots straight into a group.
-* **Groups larger than your slot limit** automatically show **Open / Pick**, **Random N**, and **First N**.
-
-### Round Auto-Rotate
-
-* **Used-Map-Only Swapping (`#1`–`#max`):** Detects when one of *your* custom maps is played in a round and replaces only that used slot (across all slots up to `#max`) with a distinct random maze from your pool — never swaps maps during default maps or other players' maps.
-* **Flexible Pool & Tank Filter:** Rotate from **`All Library`** or specific Map Groups, and filter by **`Tanks: Any`**, **`2–4 Tanks`**, **`4+ Tanks`**, or **`6+ Tanks`** with a live ready counter.
-* **Manual Swap:** Click **Swap 1 Now** anytime to swap 1 random slot (`#1`–`#max`) immediately without enabling Auto-Rotate.
-* **Per-Player Slot Backup:** Saves your current slots locally per player ID before rotating. Stop Auto-Rotate and click **Restore Original Slots** anytime to bring them back.
-* **Lightweight & Safe:** Makes only 1 `saveMaze` call when your map is played (with a 4-second cooldown), stops automatically if the active player changes, and resets to **OFF** on page reload.
-* *Tip:* Run Auto-Rotate in only one TankTrouble tab at a time.
-
-### Themes & Multi-Language Dropdown
-
-* **Light & Dark Mode:** Defaults to **Light** to match TankTrouble's native Maze Creator, with a 1-click **Dark** / **Light** toggle in both the top toolbar and modal header.
-* **Language Dropdown (`EN ▾` / `中文 ▾` / `VI ▾` / `RU ▾`):** Switch instantly between **English**, **中文**, **Tiếng Việt**, and **Русский** from either the top toolbar or the modal header.
+> **Repository:** [L-Shy-P/TankTrouble-Maps](https://github.com/L-Shy-P/TankTrouble-Maps)
+> **Languages (Room Config & Blueprint Panel):** English (`en`) · 简体中文 (`zh`) · 日本語 (`ja`) · 한국어 (`ko`) · Русский (`ru`) · العربية (`ar`) · Français (`fr`) · Español (`es`) · Deutsch (`de`) · Português (`pt`) · Tiếng Việt (`vi`) · বাংলা (`bn`)
+> **Languages (Maze Vault):** `en` · `zh` · `vi` · `ru`
 
 ---
 
-## Installation (Chrome / Brave / Edge)
+## 中文介绍
 
-1. Download or clone this repository:
-   ```bash
-   git clone https://github.com/invincibletanktrouble/TankTroubleMazeImportExport.git
-   ```
-2. Open `chrome://extensions`, `brave://extensions`, or `edge://extensions`.
-3. Enable **Developer mode** (top-right toggle).
-4. Click **Load unpacked** and select the folder containing `manifest.json`.
-5. Refresh [TankTrouble](https://tanktrouble.com) and open **Maze Creator** — the toolbar will appear automatically at the top.
+### 核心功能 (v3.1.0)
 
-> **Upgrading from v1.x / v2.0:** Replace the extension files (or run `git pull`) and click **Reload (↻)** on the extensions page. All existing Library, Map Groups, and language settings (`tt_custom_maze_*`) carry over automatically.
+1. **原版 UI 本地开房配置 & 小屏适配**
+   - 点击 **Local game** 直接通过原版 `OverlayManager` 弹出 TankTrouble 原生配置页面，**100% 沿用原版按钮、复选框与透明布局**（兼容原版纯白背景及第三方皮肤）。
+   - 非会员也可解锁全部房间选项：模式（`经典生存` / `死亡竞赛`）、最大坦克数量（`2–8`，对称模式自动限制为 `4`）、毒雾、全部 8 种武器道具、随机/主题/自定义地图。
+   - 移除在线专用的 **排位赛（Ranked）** 选项（本地固定 `ranked: false`）。
+   - **完整的按钮变灰与上限约束**：根据真人/游客数量、对称模式（上限 4）、死亡竞赛（最低 3 人）、随机地图必选条件，实时把不可选的房间人数与 AI 数量置灰并自动修正当前选中值。
+   - **小屏笔记本防遮挡**：自动检测底部 `#playerPanel` 高度，当视口较矮时抬高大厅的 `Local game`（及上方 `Random` / `New game`）按钮，避免被玩家坦克挡住无法点击；同时放大悬浮球与抽屉字体，小屏清晰可读。
+2. **独立「显示翻译」开关（本地 + 在线配置页通用）**
+   - 配置页新增独立原生复选框 **`显示翻译`（默认开启）**，支持在 **本地与在线** 的 `NewGameOverlay` 中实时切换 **12 种语言** 与原版英文。
+   - 优化中文术语：`地雷`、`毒雾`、`死亡竞赛`、`排位赛`。
+3. **多只虚拟 Laika AI（局内即时生效，严防泄漏）**
+   - 最多支持 **7 只额外虚拟 Laika 机器人**（`__tt_local_ai_2`..`__tt_local_ai_8`），与原版 Laika（炮塔 = 车身、同色系亮履带、`frontAccessory: '7'`）保持一致的相对配色比例。
+   - 即使本地已有 **3 名真人玩家**，只要房间仍有 AI 槽位，底部 **`+`** 按钮依然保留并显示原生 **`添加 AI (Laika)`**；在 `TankInfoBox` 中点击本地 AI 可直接使用原生 **`踢出 AI`**。
+   - **局内添加即刻进场**：回合进行中点击 `+ AI` 会立即激活并生成坦克，无需等待下一局。
+   - **严格本地隔离 + 弱网兜底**：链式拦截 `window.fetch`，所有虚拟 AI 请求完全本地处理、绝不发往服务器；`getAIs` 与真实 Laika 信息支持 2.5s 超时与离线兜底。
+   - 修复原版 `Mt.removeAllAIManagers()` 的遍历删漏 Bug，以及本地房踢光 AI 后的提前解散问题。
+4. **可拖动蓝图悬浮球（集中管理所有设置）**
+   - 统一收拢为单个可拖动、记忆位置、支持深浅主题切换的 **蓝图悬浮球**。
+   - 大厅与局内均可随时切换：12 种语言、面板深浅主题、全年主题地图模式（标准 / 万圣节 / 圣诞节 / 随机）、本地地图池分组与管理弹窗，以及局内 AI 列表管理与重新配置房间；在大厅时抽屉内提供 **打开本地房间** 快捷入口。
+5. **无限本地自定义地图库（保留完整原版功能）**
+   - 保留分享码（`TTMAZE1:...`）、JSON 批量导入导出、PNG 预览导出、自动分组、换色、镜像/旋转/随机生成等全部功能。
+   - 新增 **仅本地禁用/启用**（`localDisabled`）开关，支持筛选与批量开关，且不影响在线模式或备份导入导出。
+   - 完整移植 `dt.analyse(data)` 校验地图可玩性，连续局防重复，并强制 `mazeId: null` 防止对本地地图发起在线投票请求。
+6. **本地 Classic / Deathmatch 完整规则**
+   - **经典生存（Classic）**：60s 毒雾倒计时、Terminator/Dominator 计分。
+   - **死亡竞赛（Deathmatch）**：60s 倒计时（`TIMER_COUNTDOWN`）、仅击杀计分、1s → 4s `SPAWN` 重生区（踢人同步取消并销毁重生区）、30s 毒雾、平局进入加时赛（`OVERTIME_COUNT_UP`）。
+
+### 安装方式 (Chrome / Edge / Firefox)
+
+1. 下载本仓库（Clone 或 Download ZIP 并解压）。
+2. **Chrome / Edge**：打开 `chrome://extensions`（或 `edge://extensions`），开启右上角 **开发者模式**，点击 **加载已解压的扩展程序**，选择本文件夹。
+3. **Firefox**：打开 `about:debugging#/runtime/this-firefox`，点击 **临时载入附加组件**，选择 `manifest.json`。
+4. 刷新 `https://tanktrouble.com/` 即可使用。
 
 ---
 
-## Privacy & Safety
+## English Overview
 
-* **100% Local Storage:** Your library, map groups, favorites, theme, language, and original slot backups stay inside your browser's `localStorage`.
-* **Same-Origin Only:** Saving, loading, deleting, and rotating mazes only communicates with TankTrouble's `/ajax/` endpoint.
-* **Read-Only Round Detection:** Auto-Rotate passively checks played custom maze IDs (`getMazeVotes`) and round countdown packets only while active, and never modifies gameplay.
-* **No External Tracking:** No third-party servers, trackers, or analytics.
+**TankTrouble Maps (Local Room & Maze Manager)** brings TankTrouble's native premium **New Game** configuration overlay into **Local mode**, adds **up to 7 virtual Laika AI bots** with instant mid-round spawning and strict network isolation, translates **both Local and Online** room config overlays into **12 languages** (with an independent **Show translation** toggle), and builds on [TankTroubleMazeImportExport](https://github.com/invincibletanktrouble/TankTroubleMazeImportExport) with per-map **Local ON/OFF** toggles.
+
+### Highlights
+- **100% Native UI & Laptop Viewport Fix:** Native `.buttonGroup` AI selector, native checkboxes, zero intrusive dark cards, larger readable Blueprint drawer typography (`14px+`), and automatic Lobby button lift so `#playerPanel` never covers **Local game** on smaller laptop screens.
+- **Complete Grey-Out & Clamping Logic:** Dynamically disables invalid max-tank counts (respecting human/guest count, Symmetric cap of 4, Deathmatch min of 3), disables invalid AI counts (`roomMax - humans`), clamps out-of-range selections, and locks `Random` maze when both `Custom` and `Themed` are unchecked.
+- **Independent Translation Toggle:** **`Show translation`** (ON by default) works live in **both Local and Online** room configuration overlays across all 12 languages.
+- **Consolidated Blueprint Floating Ball:** Single draggable button housing Language, Theme, Year-round Seasonal Mazes, Local Custom Map Pool manager, Lobby quick-open, and In-game AI roster controls.
+- **Relative Laika Palettes:** All 7 virtual Laikas preserve original Laika's exact contrast ratio (`turret === base`, lighter metallic treads, `frontAccessory: '7'`).
+- **Offline & Poor-Network Resilient:** 2.5s `AbortController` timeout fallback for `getAIs` and real Laika details; zero virtual AI IDs ever leak to the server.
+
+### Installation
+1. Clone or download this repository.
+2. Open `chrome://extensions` (or `edge://extensions`), enable **Developer mode**, click **Load unpacked**, and select the folder.
+3. Refresh `https://tanktrouble.com/` and click **Local game** (or open the Blueprint floating ball).
 
 ---
 
-## Credits
+## Credits & License
 
-* **Invincible** — Creator & main developer.
-* **raxlyr** — Reference from his mod files (rebuilt for this extension: Dark Mode, Round Auto-Rotate, and Library enhancements).
-
-Licensed under the [MIT License](LICENSE).
+- Upstream Maze Import/Export vault by [Invincible](https://github.com/invincibletanktrouble/TankTroubleMazeImportExport).
+- Local Room Manager, Virtual Laika AI system, Deathmatch mode, 12-language overlay translation, and small-screen layout fixes by [L_Shy_P](https://github.com/L-Shy-P/TankTrouble-Maps).
+- Licensed under the [MIT License](./LICENSE).

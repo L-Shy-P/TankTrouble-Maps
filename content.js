@@ -302,6 +302,16 @@
           ? `Imported ${added} new (${total} total) into group "${grpName}"!`
           : `Imported ${added} new maze(s) (${total} total checked)!`,
       promptCopy: 'Copy share code:',
+      localMapOn: 'Local: ON',
+      localMapOff: 'Local: OFF',
+      localMapToggleTip: 'Enable or disable this map in Local games only (does not affect online mode)',
+      localEnabledOnlyOpt: (n) => `Local enabled (${n})`,
+      localDisabledOnlyOpt: (n) => `Local disabled (${n})`,
+      localEnableAllBtn: 'Local: Enable All',
+      localDisableAllBtn: 'Local: Disable All',
+      localBadgeDisabled: 'Disabled (Local)',
+      toastLocalMapToggled: (name, enabled) => enabled ? `Enabled "${name}" for Local games` : `Disabled "${name}" for Local games`,
+      toastLocalBulkToggled: (n, enabled) => enabled ? `Enabled ${n} map(s) for Local games` : `Disabled ${n} map(s) for Local games`,
     },
     zh: {
       langBtn: '中文',
@@ -537,6 +547,16 @@
           ? `已导入 ${added} 张新地图（共 ${total} 张）到地图组“${grpName}”！`
           : `已导入 ${added} 张新地图（共检查 ${total} 张）！`,
       promptCopy: '复制分享码：',
+      localMapOn: '本地：开',
+      localMapOff: '本地：关',
+      localMapToggleTip: '仅控制该地图是否在本地游戏中启用（不影响在线模式）',
+      localEnabledOnlyOpt: (n) => `本地已启用 (${n})`,
+      localDisabledOnlyOpt: (n) => `本地已禁用 (${n})`,
+      localEnableAllBtn: '本地全开',
+      localDisableAllBtn: '本地全关',
+      localBadgeDisabled: '本地已禁用',
+      toastLocalMapToggled: (name, enabled) => enabled ? `已在本地模式启用“${name}”` : `已在本地模式禁用“${name}”`,
+      toastLocalBulkToggled: (n, enabled) => enabled ? `已在本地模式启用 ${n} 张地图` : `已在本地模式禁用 ${n} 张地图`,
     },
     vi: {
       langBtn: 'VI',
@@ -772,6 +792,16 @@
           ? `Đã nhập ${added} map mới (tổng ${total}) vào nhóm "${grpName}"!`
           : `Đã nhập ${added} map mới (kiểm tra ${total})!`,
       promptCopy: 'Sao chép mã chia sẻ:',
+      localMapOn: 'Local: BẬT',
+      localMapOff: 'Local: TẮT',
+      localMapToggleTip: 'Bật/tắt bản đồ này chỉ trong chế độ Local (không ảnh hưởng online)',
+      localEnabledOnlyOpt: (n) => `Đã bật Local (${n})`,
+      localDisabledOnlyOpt: (n) => `Đã tắt Local (${n})`,
+      localEnableAllBtn: 'Bật tất cả Local',
+      localDisableAllBtn: 'Tắt tất cả Local',
+      localBadgeDisabled: 'Đã tắt (Local)',
+      toastLocalMapToggled: (name, enabled) => enabled ? `Đã bật "${name}" cho Local` : `Đã tắt "${name}" cho Local`,
+      toastLocalBulkToggled: (n, enabled) => enabled ? `Đã bật ${n} map cho Local` : `Đã tắt ${n} map cho Local`,
     },
     ru: {
       langBtn: 'RU',
@@ -1010,6 +1040,16 @@
           ? `Импортировано новых: ${added} (всего ${total}) в группу «${grpName}»!`
           : `Импортировано новых карт: ${added} (проверено ${total})!`,
       promptCopy: 'Скопируйте код карты:',
+      localMapOn: 'Локал: ВКЛ',
+      localMapOff: 'Локал: ВЫКЛ',
+      localMapToggleTip: 'Включить или отключить карту только для локальной игры (не влияет на онлайн)',
+      localEnabledOnlyOpt: (n) => `Вкл. в локал. (${n})`,
+      localDisabledOnlyOpt: (n) => `Откл. в локал. (${n})`,
+      localEnableAllBtn: 'Локал: вкл. все',
+      localDisableAllBtn: 'Локал: выкл. все',
+      localBadgeDisabled: 'Отключена (Локал)',
+      toastLocalMapToggled: (name, enabled) => enabled ? `Карта «${name}» включена для локальной игры` : `Карта «${name}» отключена для локальной игры`,
+      toastLocalBulkToggled: (n, enabled) => enabled ? `Включено карт для локал. игры: ${n}` : `Отключено карт для локал. игры: ${n}`,
     },
   };
 
@@ -1150,6 +1190,7 @@
     state.theme = state.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem(THEME_KEY, state.theme); } catch (_) {}
     applyTheme();
+    try { window.dispatchEvent(new CustomEvent('tt-local-maze-prefs-changed', { detail: { lang: state.lang, theme: state.theme } })); } catch (_) {}
   }
 
   function setLang(code) {
@@ -1161,6 +1202,7 @@
     updateStaticLabels();
     applyTheme();
     if (state.modalOpen) renderBody();
+    try { window.dispatchEvent(new CustomEvent('tt-local-maze-prefs-changed', { detail: { lang: state.lang, theme: state.theme } })); } catch (_) {}
   }
 
   function setActivePlayerId(newId) {
@@ -2740,6 +2782,7 @@
     localStorage.setItem(LIBRARY_KEY, JSON.stringify(list));
     syncExistingAutoGroups(list);
     updateStaticLabels();
+    try { window.dispatchEvent(new CustomEvent('tt-local-maze-vault-changed')); } catch (_) {}
   }
 
   function loadGroups() {
@@ -2783,18 +2826,26 @@
     return `${name || ''}::${JSON.stringify(data || {})}`;
   }
 
-  function ensureInLibrary(name, data) {
+  function ensureInLibrary(name, data, extra = null) {
     const lib = loadLibrary();
     const fp = mazeFingerprint(name, data);
     const existing = lib.find((item) => mazeFingerprint(item.name, item.data) === fp);
-    if (existing) return { id: existing.id, added: false };
+    if (existing) {
+      if (extra && typeof extra.localDisabled === 'boolean' && !!existing.localDisabled !== extra.localDisabled) {
+        existing.localDisabled = extra.localDisabled;
+        saveLibrary(lib);
+      }
+      return { id: existing.id, added: false };
+    }
     const id = 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
-    lib.unshift({
+    const entry = {
       id,
       name: name || 'Untitled',
       savedAt: new Date().toISOString(),
       data,
-    });
+    };
+    if (extra && extra.localDisabled) entry.localDisabled = true;
+    lib.unshift(entry);
     saveLibrary(lib);
     return { id, added: true };
   }
@@ -2884,6 +2935,7 @@
     if (!Array.isArray(data.tiles) || !data.tiles.length || !Array.isArray(data.tiles[0])) return null;
     return {
       name: name.slice(0, MAX_NAME_LENGTH),
+      localDisabled: !!obj.localDisabled,
       data: {
         tiles: data.tiles,
         tankSpawns: Array.isArray(data.tankSpawns) ? data.tankSpawns : [],
@@ -4371,6 +4423,22 @@
         display: flex; gap: 8px; align-items: center; padding: 6px;
         background: var(--tt-card-bg); border: 1.5px solid var(--tt-card-border); border-radius: 8px;
       }
+      .tt-card-local-disabled {
+        opacity: 0.62;
+        border-style: dashed !important;
+      }
+      .tt-local-disabled-badge {
+        display: inline-block;
+        margin-left: 6px;
+        padding: 1px 6px;
+        font-size: 10px;
+        font-weight: 700;
+        border-radius: 999px;
+        background: rgba(220, 68, 55, 0.16);
+        color: #d94a3d;
+        border: 1px solid rgba(220, 68, 55, 0.45);
+        vertical-align: middle;
+      }
     `;
     document.head.appendChild(style);
   }
@@ -5089,6 +5157,10 @@
     let items;
     if (state.libraryGroup === '__FAV__') {
       items = lib.filter((item) => !!item.favorite);
+    } else if (state.libraryGroup === '__LOCAL_ON__') {
+      items = lib.filter((item) => !item.localDisabled);
+    } else if (state.libraryGroup === '__LOCAL_OFF__') {
+      items = lib.filter((item) => !!item.localDisabled);
     } else {
       const group = groups.find((g) => g.id === state.libraryGroup);
       items = group ? lib.filter((item) => (group.mazeIds || []).includes(item.id)) : [...lib];
@@ -5184,7 +5256,7 @@
           let addedMazes = 0;
           for (const m of arr) {
             if (!m || !m.data || !Array.isArray(m.data.tiles)) continue;
-            const res = ensureInLibrary(m.name || 'Untitled', m.data);
+            const res = ensureInLibrary(m.name || 'Untitled', m.data, { localDisabled: !!m.localDisabled });
             if (res.added) addedMazes++;
             if (m.id) idMap.set(m.id, res.id);
           }
@@ -5265,20 +5337,62 @@
     favOpt.value = '__FAV__';
     favOpt.textContent = t('favOnlyOpt', favCount);
     grpSel.appendChild(favOpt);
+    const localOnCount = lib.filter((m) => !m.localDisabled).length;
+    const localOnOpt = document.createElement('option');
+    localOnOpt.value = '__LOCAL_ON__';
+    localOnOpt.textContent = t('localEnabledOnlyOpt', localOnCount);
+    grpSel.appendChild(localOnOpt);
+    const localOffCount = lib.filter((m) => !!m.localDisabled).length;
+    const localOffOpt = document.createElement('option');
+    localOffOpt.value = '__LOCAL_OFF__';
+    localOffOpt.textContent = t('localDisabledOnlyOpt', localOffCount);
+    grpSel.appendChild(localOffOpt);
     groups.forEach((g) => {
       const opt = document.createElement('option');
       opt.value = g.id;
       opt.textContent = g.name || t('unnamed');
       grpSel.appendChild(opt);
     });
-    if (state.libraryGroup !== '__FAV__' && !groups.some((g) => g.id === state.libraryGroup)) state.libraryGroup = '';
+    if (
+      state.libraryGroup !== '__FAV__' &&
+      state.libraryGroup !== '__LOCAL_ON__' &&
+      state.libraryGroup !== '__LOCAL_OFF__' &&
+      !groups.some((g) => g.id === state.libraryGroup)
+    ) state.libraryGroup = '';
     grpSel.value = state.libraryGroup;
     grpSel.addEventListener('change', () => {
       state.libraryGroup = grpSel.value;
       renderBody();
     });
 
-    filterBar.append(search, sortSel, grpSel);
+    const bulkToggleVisible = (enable) => {
+      const visibleIds = new Set(getFilteredLibrary(loadLibrary(), loadGroups())
+        .filter((item) => {
+          const q = state.librarySearch.trim().toLocaleLowerCase();
+          return !q || (item.name || t('unnamed')).toLocaleLowerCase().includes(q);
+        })
+        .map((item) => item.id));
+      if (!visibleIds.size) return;
+      const cur = loadLibrary();
+      let changed = 0;
+      for (const m of cur) {
+        if (visibleIds.has(m.id) && !!m.localDisabled === enable) {
+          m.localDisabled = !enable;
+          changed++;
+        }
+      }
+      if (changed > 0) saveLibrary(cur);
+      renderBody();
+      toast(t('toastLocalBulkToggled', changed || visibleIds.size, enable));
+    };
+
+    filterBar.append(
+      search,
+      sortSel,
+      grpSel,
+      makeBtn(t('localEnableAllBtn'), 'green', () => bulkToggleVisible(true), true),
+      makeBtn(t('localDisableAllBtn'), 'grey', () => bulkToggleVisible(false), true)
+    );
     bodyEl.appendChild(filterBar);
 
     const viewItems = getFilteredLibrary(lib, groups);
@@ -5307,7 +5421,7 @@
 
     viewItems.forEach((item) => {
       const card = document.createElement('div');
-      card.className = 'tt-m-card';
+      card.className = 'tt-m-card' + (item.localDisabled ? ' tt-card-local-disabled' : '');
       card.appendChild(createPreviewCanvas(item.data));
 
       const info = document.createElement('div');
@@ -5321,6 +5435,12 @@
       const nameEl = document.createElement('div');
       nameEl.className = 'tt-m-name';
       nameEl.textContent = displayName;
+      if (item.localDisabled) {
+        const badge = document.createElement('span');
+        badge.className = 'tt-local-disabled-badge';
+        badge.textContent = t('localBadgeDisabled');
+        nameEl.appendChild(badge);
+      }
       const favBtn = document.createElement('button');
       favBtn.type = 'button';
       favBtn.className = 'tt-fav-btn' + (item.favorite ? ' is-fav' : '');
@@ -5380,6 +5500,24 @@
       }, true);
 
       actions.appendChild(useBtn);
+
+      const localToggleBtn = makeBtn(
+        item.localDisabled ? t('localMapOff') : t('localMapOn'),
+        item.localDisabled ? 'grey' : 'green',
+        () => {
+          const cur = loadLibrary();
+          const found = cur.find((m) => m.id === item.id);
+          if (!found) return;
+          const nextDisabled = !found.localDisabled;
+          found.localDisabled = nextDisabled;
+          saveLibrary(cur);
+          renderBody();
+          toast(t('toastLocalMapToggled', displayName, !nextDisabled));
+        },
+        true
+      );
+      localToggleBtn.title = t('localMapToggleTip');
+      actions.appendChild(localToggleBtn);
 
       actions.appendChild(makeBtn(t('copyCode'), 'grey', () => {
         copyText(encodeShareCode(item.name, item.data), t('toastCopied', displayName));
@@ -6452,6 +6590,30 @@
 
     bodyEl.append(dropzone, ta, errText, previewBox, singleWrap, bulkWrap);
   }
+
+  function setLocalDisabled(id, disabled) {
+    const cur = loadLibrary();
+    const found = cur.find((m) => m.id === id);
+    if (!found) return false;
+    found.localDisabled = !!disabled;
+    saveLibrary(cur);
+    if (state.modalOpen) renderBody();
+    return true;
+  }
+
+  window.__TT_LOCAL_MAZE_BRIDGE__ = {
+    loadLibrary,
+    saveLibrary,
+    loadGroups,
+    normalizeMazeData,
+    createPreviewCanvas,
+    getLang: () => state.lang,
+    setLang,
+    getTheme: () => state.theme,
+    toggleTheme,
+    setLocalDisabled,
+    refreshIfOpen: () => { if (state.modalOpen) renderBody(); },
+  };
 
   function init() {
     if (document.body) buildUI();

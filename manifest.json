@@ -1,17 +1,17 @@
 {
   "manifest_version": 3,
-  "name": "TankTrouble Maze Import/Export",
-  "version": "2.1.0",
-  "description": "Export, import, PNG previews, random/mirror tools, library editing, auto-groups & auto-rotate for TankTrouble (EN/中文/VI/RU).",
-  "author": "Invincible",
-  "homepage_url": "https://github.com/invincibletanktrouble/TankTroubleMazeImportExport",
+  "name": "TankTrouble Local Room & Maze Manager",
+  "version": "3.1.0",
+  "description": "Configure Local games with native premium room options, virtual Laika AIs (up to 8 tanks), Deathmatch/Classic modes, 12-language room translation, and unlimited local custom mazes with per-map local toggles.",
+  "author": "L_Shy_P (based on TankTroubleMazeImportExport by Invincible)",
+  "homepage_url": "https://github.com/L-Shy-P/TankTrouble-Maps",
   "icons": {
     "16": "icon.png",
     "48": "icon.png",
     "128": "icon.png"
   },
   "action": {
-    "default_title": "TankTrouble Maze Import/Export",
+    "default_title": "TankTrouble Local Room & Maze Manager",
     "default_icon": {
       "16": "icon.png",
       "48": "icon.png",
@@ -25,7 +25,8 @@
         "https://*.tanktrouble.com/*"
       ],
       "js": [
-        "content.js"
+        "content.js",
+        "local-room.js"
       ],
       "run_at": "document_start",
       "world": "MAIN"
@@ -33,7 +34,7 @@
   ],
   "browser_specific_settings": {
     "gecko": {
-      "id": "tt-maze-import-export@invincible",
+      "id": "tanktrouble-maps@l-shy-p",
       "strict_min_version": "128.0",
       "data_collection_permissions": {
         "required": ["none"]
