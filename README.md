@@ -32,9 +32,9 @@
 ### 3. 社区地图站
 - 推荐搭配 **[TankTrouble Community Mazes](https://invincibletanktrouble.github.io/CommunityMazes/)** 使用：直接浏览社区玩家制作的优质地图，复制分享码或下载 JSON 导入本扩展的本地地图库，即可在本地模式或在线房间游玩。
 
-### 4. 12 种语言实时翻译
+### 4. 12 种语言界面翻译
 - 与 TankTrouble Better Chat 保持一致，内置 **12 种语言**：English (`en`)、简体中文 (`zh`)、日本語 (`ja`)、한국어 (`ko`)、Русский (`ru`)、العربية (`ar`)、Français (`fr`)、Español (`es`)、Deutsch (`de`)、Português (`pt`)、Tiếng Việt (`vi`)、বাংলা (`bn`)。
-- 在 **本地与在线** 房间配置页均提供独立的 **「显示翻译」开关（默认开启）**，可随时在所选语言与原版英文间即时切换。
+- 在 **本地与在线** 房间配置页均提供独立的 **「显示翻译」开关（默认开启）**，可随时在所选语言与原版英文间切换。
 - 可通过蓝图悬浮球随时切换语言，配置页（模式、道具、地图类型等）与面板同步更新（地图库面板支持 `en` / `zh` / `vi` / `ru`）。
 
 ### 5. 多只虚拟 Laika AI 控制
@@ -61,7 +61,7 @@
 - **Local Room Configuration:** Classic & Deathmatch modes, 2–8 max tanks (Symmetric capped at 4, Deathmatch min 3), Fog, all 8 weapon crates, Random / year-round Seasonal / Custom mazes, dynamic grey-out clamping, Ranked removed, and native TankTrouble UI.
 - **Unlimited Local Maze Vault & Import/Export:** Bypass the 3/20 cloud slot limits with `TTMAZE1:...` share codes, bulk `.json` import/export, PNG previews, in-place editor tools (random, mirror, rotate, color swap), groups, favorites, auto-rotate, and per-map **Local ON/OFF** toggles.
 - **Community Maps:** Browse and import player-made maps from **[TankTrouble Community Mazes](https://invincibletanktrouble.github.io/CommunityMazes/)** directly into your local vault.
-- **12-Language Real-Time Translation:** Full support for `en`, `zh`, `ja`, `ko`, `ru`, `ar`, `fr`, `es`, `de`, `pt`, `vi`, and `bn` (matching TankTrouble Better Chat), with an independent **Show translation** toggle (ON by default) working on **both Local and Online** room configuration overlays.
+- **12-Language UI Translation:** Full support for `en`, `zh`, `ja`, `ko`, `ru`, `ar`, `fr`, `es`, `de`, `pt`, `vi`, and `bn` (matching TankTrouble Better Chat), with an independent **Show translation** toggle (ON by default) working on **both Local and Online** room configuration overlays.
 - **Virtual Laika AI Control:** Up to 7 local virtual Laikas matching original Laika's relative palette contrast (`turret === base`, lighter metallic treads), auto-add/kick toggle, instant mid-round spawn, and a single draggable **Blueprint floating ball** consolidating settings and roster management.
 
 ---
